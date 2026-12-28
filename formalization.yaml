@@ -1,0 +1,98 @@
+version: v0.4
+project:
+  name: 'A Christmas Miracle: An 18.73438331492^k Upper Bound for Three-Colour Ramsey Numbers'
+  description: For every triple of positive clique orders a,b,c the logarithm of the three-colour Ramsey
+    number is at most 0.9767868385 times their sum plus one absolute constant. In particular R₃(k) is
+    below 18.73438331492^k for all sufficiently large k. The proof refines an affine comparison using
+    464 additional two-colour supports and a translated polynomial.
+  authors:
+  - Mahmoud Fakhry
+  responsible_maintainers:
+  - Mahmoud Fakhry
+  license: CC-BY-4.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05D10
+sources:
+- title: 'A Christmas Miracle: An 18.73438331492^k Upper Bound for Three-Colour Ramsey Numbers'
+  authors:
+  - Mahmoud Fakhry
+  type: paper
+  relationship: formalizes
+  location: ChristmasMiracle.pdf, Theorem 1
+  note: The manuscript describes the result developed alongside this proof.
+- title: Simultaneous affine bounds for three-color Ramsey numbers
+  authors:
+  - Nikita Lebedev
+  id: https://github.com/Farland-science/three-color-ramsey/tree/14e2e58d7da575c55e327aeb27f26e245f74dd4c
+  type: formalization
+  relationship: adapts
+  note: Uses the graph induction, comparison machinery, polynomial estimates and underlying Lean proof.
+    No endorsement is implied.
+- title: Simultaneous affine bounds for three-color Ramsey numbers, Palomar port
+  authors:
+  - Nikita Lebedev
+  type: formalization
+  relationship: adapts
+  id: https://github.com/Farland-science/three-color-ramsey/tree/dc307427f06f22a2e295e8b32c5641366d1895e8/lean
+  license: CC-BY-4.0
+  note: Pinned external Lean 4.37.1 dependency of the solution. The challenge imports Mathlib alone.
+related_formalizations:
+- id: https://github.com/Farland-science/three-color-ramsey/tree/14e2e58d7da575c55e327aeb27f26e245f74dd4c
+  relationship: builds-on
+  note: Refines the simultaneous affine majorant and modifies the final comparison.
+status:
+  scope: Uniform log bound, upper limit and eventual diagonal inequality in Theorem 1. No explicit starting
+    order or optimality claim.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI models via Codex (complete model identifiers unavailable)
+    framework: OpenAI Codex
+    tool_setup: Multiple agents, numerical optimization, exact integer and rational checks, and Lean.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: Hosted execution environment and Apple Silicon Mac
+    prompting_notes: Search for smaller unrestricted exponential rates, test alternative comparisons,
+      and formalize the complete bound.
+  spend_usd: not tracked
+  notes: The author directed the search. AI agents developed arguments, generated and checked certificates,
+    worked on the Lean proof and drafted the manuscript.
+fidelity:
+  divergences: The uniform declaration exhibits a winning order, which implies the same upper bound for
+    the least winning order. The graph declaration uses the floor of the exponential threshold. The growth
+    declaration includes the strict numerical rounding. The manuscript describes the original Lean 4.35.0
+    implementation. The submission uses Lean 4.37.1 and a pinned external dependency.
+review:
+  status: self-assessed
+  reviewers: []
+  notes: The author ran a local Lean 4.37.1 build and printed axiom dependencies for all three ChristmasRamsey
+    declarations. Each listed only propext, Classical.choice and Quot.sound. No independent review or
+    Comparator result is claimed.
+alignment:
+  namespace: ChristmasRamsey
+  statements:
+  - source: Theorem 1, unequal orders
+    lean: ChristmasRamsey.uniform
+    module: ChristmasSolution
+    status: proved
+  - source: Theorem 1, root limit superior
+    lean: ChristmasRamsey.growth
+    module: ChristmasSolution
+    status: proved
+  - source: Theorem 1, diagonal consequence
+    lean: ChristmasRamsey.diagonal
+    module: ChristmasSolution
+    status: proved
+acknowledgements: Nikita Lebedev for the underlying comparison, Lean development and Palomar port. Lean,
+  Mathlib and OpenAI Codex.

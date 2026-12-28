@@ -1,0 +1,15 @@
+{
+  "challenge_module": "ChristmasChallenge",
+  "solution_module": "ChristmasSolution",
+  "theorem_names": [
+    "ChristmasRamsey.uniform",
+    "ChristmasRamsey.growth",
+    "ChristmasRamsey.diagonal"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
