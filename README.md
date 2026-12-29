@@ -9,7 +9,7 @@ The comparison uses additional two-colour supports and a translated polynomial t
 
 ### Reproducing this port
 
-The paper describes the earlier Lean 4.35.0 project. This repository uses Lean 4.37.1. ChristmasChallenge.lean contains the statements with intentional holes. ChristmasSolution.lean proves them. The dependency is used only by the solution.
+The paper describes the earlier Lean 4.35.0 project. This repository uses Lean 4.37.1. ChristmasChallenge.lean contains the statements with intentional holes. ChristmasSolution.lean proves them. The solution includes 114 unchanged modules from the CC BY 4.0 port credited below. They are built as local sources. The challenge imports Mathlib alone.
 
 | Result | Earlier declaration in RefinedRamsey | Submitted declaration |
 |---|---|---|

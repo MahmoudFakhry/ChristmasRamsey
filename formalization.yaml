@@ -38,7 +38,7 @@ sources:
   relationship: adapts
   id: https://github.com/Farland-science/three-color-ramsey/tree/dc307427f06f22a2e295e8b32c5641366d1895e8/lean
   license: CC-BY-4.0
-  note: Pinned external Lean 4.37.1 dependency of the solution. The challenge imports Mathlib alone.
+  note: 114 unchanged modules from this Lean 4.37.1 snapshot are included locally. The challenge imports Mathlib alone.
 related_formalizations:
 - id: https://github.com/Farland-science/three-color-ramsey/tree/14e2e58d7da575c55e327aeb27f26e245f74dd4c
   relationship: builds-on
@@ -72,11 +72,11 @@ fidelity:
   divergences: The uniform declaration exhibits a winning order, which implies the same upper bound for
     the least winning order. The graph declaration uses the floor of the exponential threshold. The growth
     declaration includes the strict numerical rounding. The manuscript describes the original Lean 4.35.0
-    implementation. The submission uses Lean 4.37.1 and a pinned external dependency.
+    implementation. The submission uses Lean 4.37.1 and locally included modules from the pinned Lebedev port.
 review:
   status: self-assessed
   reviewers: []
-  notes: The author ran a local Lean 4.37.1 build and printed axiom dependencies for all three ChristmasRamsey
+  notes: Before the packaging change, the author ran a local Lean 4.37.1 build and printed axiom dependencies for all three ChristmasRamsey
     declarations. Each listed only propext, Classical.choice and Quot.sound. No independent review or
     Comparator result is claimed.
 alignment:
